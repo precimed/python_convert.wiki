@@ -33,7 +33,7 @@ Later all matrices can be merged within matlab code.
 function LDmat = join_ld(file_pattern)
     data.id1 = {}; data.id2 = {};
     for i=1:22
-        tmp = load(fullfile(folder, sprintf('%s_chr%i.mat', file_pattern, i));
+        tmp = load(sprintf('%s_chr%i.mat', file_pattern, i));
         data.id1{i} = tmp.id1'; data.id2{i} = tmp.id2'; nsnp = tmp.nsnp;
     end
     LDmat = sparse(double([data.id1{:}]'), double([data.id2{:}]'), true, double(nsnp), double(nsnp));
@@ -41,11 +41,12 @@ function LDmat = join_ld(file_pattern)
     LDmat = LDmat | (LDmat - LDmat');
 end
 
+
 folder = 'H:\\ftp\\ip113.ucsd.edu\\1000Genome\\phase3\\build37_released\\tmp';
-filename = 'ldmat_2m_p8'; LDr2_p8sparse = join_ld(fullfile(folder, filename)); save(filename, LDr2_p8sparse, '-v7.3')
-filename = 'ldmat_2m_p2'; LDr2_p2sparse = join_ld(fullfile(folder, filename)); save(filename, LDr2_p2sparse, '-v7.3')
-filename = 'ldmat_2m_p1'; LDr2_p1sparse = join_ld(fullfile(folder, filename)); save(filename, LDr2_p1sparse, '-v7.3')
-filename = 'ldmat_9m_p8'; LDr2_p8sparse = join_ld(fullfile(folder, filename)); save(filename, LDr2_p8sparse, '-v7.3')
-filename = 'ldmat_9m_p2'; LDr2_p2sparse = join_ld(fullfile(folder, filename)); save(filename, LDr2_p2sparse, '-v7.3')
-filename = 'ldmat_9m_p1'; LDr2_p1sparse = join_ld(fullfile(folder, filename)); save(filename, LDr2_p1sparse, '-v7.3')
+filename = 'ldmat_2m_p8'; LDr2_p8sparse = join_ld(fullfile(folder, filename)); save(filename, 'LDr2_p8sparse', '-v7.3');
+filename = 'ldmat_2m_p2'; LDr2_p2sparse = join_ld(fullfile(folder, filename)); save(filename, 'LDr2_p2sparse', '-v7.3');
+filename = 'ldmat_2m_p1'; LDr2_p1sparse = join_ld(fullfile(folder, filename)); save(filename, 'LDr2_p1sparse', '-v7.3');
+filename = 'ldmat_9m_p8'; LDr2_p8sparse = join_ld(fullfile(folder, filename)); save(filename, 'LDr2_p8sparse', '-v7.3');
+filename = 'ldmat_9m_p2'; LDr2_p2sparse = join_ld(fullfile(folder, filename)); save(filename, 'LDr2_p2sparse', '-v7.3');
+filename = 'ldmat_9m_p1'; LDr2_p1sparse = join_ld(fullfile(folder, filename)); save(filename, 'LDr2_p1sparse', '-v7.3');
 ```
