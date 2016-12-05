@@ -29,8 +29,7 @@ for template in ref.keys():
 for template, thr_name, thr_value in tasks:
     for chr in range(1, 23):  # we skip chr23 - this is intended
         file = 'E:\{0}\ALL.chr{1}.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz'.format(template, chr);
-        execute_command('plink --bfile {4} --chr {3} --r2 gz --ld-window-kb 10000 --ld-window 999999 --ld-window-r2 {2} --out E:\{0}\ldmat_{0}_{1}_chr{3}'.format(template, thr_name, thr_value, chr, file))
-        execute_command(r'python C:\Users\Oleksandr\Documents\GitHub\python_convert\make_ld_matrix.py --bfile {4} --ref {5} --ldfile E:\{0}\ldmat_{0}_{1}_chr{3}.ld.gz --chunksize 1000000 --savemat E:\{0}\ldmat_{0}_{1}_chr{3}.mat'.format(template, thr_name, thr_value, chr, file, ref[template]))
+        execute_command(r'python make_ld_matrix.py --bfile {4} --ref {5} --ld_window_kb 10000 --ld_window_r2 {2} --chunksize 1000000 --savemat E:\{0}\ldmat_{0}_{1}_chr{3}.mat'.format(template, thr_name, thr_value, chr, file, ref[template]))
 ```
 
 Later all matrices can be merged within matlab code.
