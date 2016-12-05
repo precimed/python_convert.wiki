@@ -23,6 +23,9 @@ tasks = [('2m', 'p8', 0.8),
          ('9m', 'p1', 0.1)]
 
 for template in ref.keys():
+    execute_command(r'python C:\Users\Oleksandr\Documents\GitHub\python_convert\genotypes2ref.py --ref {1} --dir .. --keep ../EUR/Panel_subj_list.txt --out ../{0}'.format(template, ref[template]))
+
+for template in ref.keys():
     execute_command('plink --bfile ../{0}/merged --freq --out ../{0}/merged'.format(template))
     execute_command(r'python C:\Users\Oleksandr\Documents\GitHub\python_convert\make_maf_vector.py --ref {1} --bfile ../{0}/merged --savemat mafvec_{0}.mat'.format(template, ref[template]))
 
