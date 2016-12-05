@@ -22,6 +22,10 @@ tasks = [('2m', 'p8', 0.8),
          ('9m', 'p2', 0.2),
          ('9m', 'p1', 0.1)]
 
+for template in ref.keys():
+    execute_command('plink --bfile ../{0}/merged --freq --out ../{0}/merged'.format(template))
+    execute_command(r'python C:\Users\Oleksandr\Documents\GitHub\python_convert\make_maf_vector.py --ref {1} --bfile ../{0}/merged --savemat mafvec_{0}.mat'.format(template, ref[template]))
+
 for template, thr_name, thr_value in tasks:
     for chr in range(1, 23):  # we skip chr23 - this is intended
         execute_command('plink --bfile ../{0}/merged --chr {3} --r2 gz --ld-window-kb 10000 --ld-window 999999 --ld-window-r2 {2} --out ldmat_{0}_{1}_chr{3}'.format(template, thr_name, thr_value, chr))
