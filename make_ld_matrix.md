@@ -34,7 +34,7 @@ for template, thr_name, thr_value in tasks:
 
 Later all matrices can be merged within matlab code.
 ```
-function LDmat, mafvec = join_ld(file_pattern)
+function [LDmat, mafvec] = join_ld(file_pattern)
     id1 = {}; id2 = {}; mafvec = [];
     for i=1:22
         tmp = load(sprintf('%s_chr%i.mat', file_pattern, i));
