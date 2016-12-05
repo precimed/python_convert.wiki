@@ -46,7 +46,8 @@ function LDmat = join_ld(file_pattern)
 end
 
 
-folder = 'H:\\ftp\\ip113.ucsd.edu\\1000Genome\\phase3\\build37_released\\tmp';
+#folder = 'H:\\ftp\\ip113.ucsd.edu\\1000Genome\\phase3\\build37_released\\tmp';
+folder = '/space/syn03/1/data/oleksandr/LDmatrix/tmp';
 load(fullfile(folder, 'mafvec_2m.mat'));
 filename = 'ldmat_2m_p8'; LDr2_p8sparse = join_ld(fullfile(folder, filename)); save(filename, 'LDr2_p8sparse', 'mafvec', '-v7.3'); clear('LDr2_p8sparse');
 filename = 'ldmat_2m_p2'; LDr2_p2sparse = join_ld(fullfile(folder, filename)); save(filename, 'LDr2_p2sparse', 'mafvec', '-v7.3'); clear('LDr2_p2sparse');
