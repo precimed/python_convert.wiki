@@ -47,12 +47,12 @@ end
 
 
 folder = 'H:\\ftp\\ip113.ucsd.edu\\1000Genome\\phase3\\build37_released\\tmp';
-load(fullpath(folder, 'mafvec_2m.mat'));
+load(fullfile(folder, 'mafvec_2m.mat'));
 filename = 'ldmat_2m_p8'; LDr2_p8sparse = join_ld(fullfile(folder, filename)); save(filename, 'LDr2_p8sparse', 'mafvec', '-v7.3');
 filename = 'ldmat_2m_p2'; LDr2_p2sparse = join_ld(fullfile(folder, filename)); save(filename, 'LDr2_p2sparse', 'mafvec', '-v7.3');
 filename = 'ldmat_2m_p1'; LDr2_p1sparse = join_ld(fullfile(folder, filename)); save(filename, 'LDr2_p1sparse', 'mafvec', '-v7.3');
 
-load(fullpath(folder, 'mafvec_9m.mat'));
+load(fullfile(folder, 'mafvec_9m.mat'));
 filename = 'ldmat_9m_p8'; LDr2_p8sparse = join_ld(fullfile(folder, filename)); save(filename, 'LDr2_p8sparse', 'mafvec', '-v7.3');
 filename = 'ldmat_9m_p2'; LDr2_p2sparse = join_ld(fullfile(folder, filename)); save(filename, 'LDr2_p2sparse', 'mafvec', '-v7.3');
 filename = 'ldmat_9m_p1'; LDr2_p1sparse = join_ld(fullfile(folder, filename)); save(filename, 'LDr2_p1sparse', 'mafvec', '-v7.3');
